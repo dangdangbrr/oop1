@@ -1,0 +1,19 @@
+public class Sport {
+    private String name;
+    private int numberOfPlayers;
+
+    public Sport(String name, int numberOfPlayers) {
+        this.name = name;
+        this.numberOfPlayers = numberOfPlayers;
+    }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public int getNumberOfPlayers() { return numberOfPlayers; }
+    public void setNumberOfPlayers(int numberOfPlayers) { this.numberOfPlayers = numberOfPlayers; }
+
+    public void displayInfo() {
+        System.out.println("Sport: " + name + ", Players required: " + numberOfPlayers);
+    }
+}
