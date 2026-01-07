@@ -1,23 +1,39 @@
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        Sport football = new Sport("Football", 11);
-        Sport basketball = new Sport("Basketball", 5);
+        Scanner sc = new Scanner(System.in);
 
-        Player player1 = new Player("Raiymbek", 19, football);
-        Player player2 = new Player("Amir", 22, basketball);
+        SportsClub club = new SportsClub("Eagle Club", "Grozny");
 
-        SportsClub club = new SportsClub("Eagle Club", "Petropavlovsk");
+        club.addPlayer(new Player("Football", 11, "Ali", 21, "Eagle Club"));
+        club.addPlayer(new Player("Basketball", 5, "Amir", 19, "Wolf Club"));
+        club.addPlayer(new Player("Football", 11, "Hamzat", 25, "Eagle Club"));
 
-        // Output
+        System.out.println("\nEnter new player info:");
+        System.out.print("Name: ");
+        String name = sc.nextLine();
+        System.out.print("Age: ");
+        int age = sc.nextInt(); sc.nextLine();
+        System.out.print("Sport name: ");
+        String sportName = sc.nextLine();
+        System.out.print("Players required for that sport: ");
+        int num = sc.nextInt(); sc.nextLine();
+        System.out.print("Club name: ");
+        String clubName = sc.nextLine();
+
+        club.addPlayer(new Player(sportName, num, name, age, clubName));
+
         club.displayInfo();
-        player1.displayInfo();
-        player2.displayInfo();
+        club.displayAllPlayers();
+        club.filterPlayersByAge(20);
 
-        // Compare players
-        if (player1.getSport().getName().equals(player2.getSport().getName())) {
-            System.out.println("Both players play the same sport.");
-        } else {
-            System.out.println("Players play different sports.");
-        }
+        System.out.print("\nEnter player name to search: ");
+        String searchName = sc.nextLine();
+        club.searchPlayerByName(searchName);
+
+        club.sortPlayersByAge();
+
+        sc.close();
     }
 }
